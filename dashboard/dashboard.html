@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NQ &amp; USD/KRW Board (10s)</title>
+  <style>
+    body {
+      background-color: #111111;
+      color: #eeeeee;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 8px;
+      text-align: center;
+    }
+    .grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .grid td {
+      width: 50%;
+      padding: 6px;
+      vertical-align: top;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #cccccc;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #333333;
+      background-color: #ffffff;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <table class="grid">
+    <tr>
+      <td>
+        <div class="title">NASDAQ 100 선물 (NQ 5분봉)</div>
+        <img class="chart-img" data-src="https://finviz.com/futures_charts.ashx?t=NQ&p=m5" src="https://finviz.com/futures_charts.ashx?t=NQ&p=m5" alt="NQ">
+      </td>
+      <td>
+        <div class="title">USD/KRW 환율 (1년 일봉)</div>
+        <img class="chart-img" data-src="https://stooq.com/c/?s=usdkrw&c=1y&t=c&a=ln" src="https://stooq.com/c/?s=usdkrw&c=1y&t=c&a=ln" alt="USDKRW">
+      </td>
+    </tr>
+  </table>
+
+  <script>
+    setInterval(function () {
+      var imgs = document.getElementsByClassName("chart-img");
+      var ts = new Date().getTime();
+      for (var i = 0; i < imgs.length; i++) {
+        var base = imgs[i].getAttribute("data-src");
+        var sep = base.indexOf("?") === -1 ? "?" : "&";
+        imgs[i].src = base + sep + "_t=" + ts;
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
