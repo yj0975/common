@@ -4,34 +4,35 @@
   <meta charset="UTF-8">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NQ &amp; USD/KRW Board (10s)</title>
+  <title>NQ (5s) &amp; USD/KRW (20s) Board</title>
   <style>
     body {
       background-color: #111111;
       color: #eeeeee;
       font-family: sans-serif;
       margin: 0;
-      padding: 8px;
+      padding: 6px;
       text-align: center;
     }
-    .grid {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .grid td {
-      width: 50%;
-      padding: 6px;
-      vertical-align: top;
+    .panel {
+      margin-bottom: 10px;
     }
     .title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: #cccccc;
     }
-    img {
+    .nq-img {
       width: 100%;
       height: auto;
+      border: 1px solid #333333;
+      background-color: #181818;
+      display: block;
+    }
+    .ksure-frame {
+      width: 100%;
+      height: 460px;
       border: 1px solid #333333;
       background-color: #ffffff;
       display: block;
@@ -39,29 +40,40 @@
   </style>
 </head>
 <body>
-  <table class="grid">
-    <tr>
-      <td>
-        <div class="title">NASDAQ 100 선물 (NQ 5분봉)</div>
-        <img class="chart-img" data-src="https://finviz.com/chart.ashx?t=QQQ&ty=c&ta=1&p=d" src="https://finviz.com/chart.ashx?t=QQQ&ty=c&ta=1&p=d" alt="NQ">
-      </td>
-      <td>
-        <div class="title">USD/KRW 환율 (1년 일봉)</div>
-        <img class="chart-img" data-src="https://finviz.com/chart.ashx?t=QQQ&ty=c&ta=1&p=d" src="https://finviz.com/chart.ashx?t=QQQ&ty=c&ta=1&p=d" alt="USDKRW">
-      </td>
-    </tr>
-  </table>
+  <div class="panel">
+    <div class="title">NASDAQ 100 선물 (@NQ · 5초 갱신)</div>
+    <img id="nqChart" class="nq-img" data-src="https://charts2-node.finviz.com/chart?w=1400&h=720&bw=2&bm=1&bb=1&t=@NQ&tf=d&s=linear&pm=0&am=0&ct=candle_stick&tm=d&r=&sf=2" src="https://charts2-node.finviz.com/chart?w=1400&h=720&bw=2&bm=1&bb=1&t=@NQ&tf=d&s=linear&pm=0&am=0&ct=candle_stick&tm=d&r=&sf=2" alt="NASDAQ 100 선물 차트">
+  </div>
+
+  <div class="panel">
+    <div class="title">K-SURE 달러/원 환율 (USD/KRW · 20초 갱신)</div>
+    <iframe id="ksureFrame" class="ksure-frame" data-src="https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/exchange3.html?data=USDKRW" src="https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/exchange3.html?data=USDKRW" title="USD/KRW" frameborder="0" scrolling="no"></iframe>
+  </div>
 
   <script>
+    // 1. 나스닥 선물 차트 이미지: 5초(5000ms)마다 갱신
     setInterval(function () {
-      var imgs = document.getElementsByClassName("chart-img");
       var ts = new Date().getTime();
-      for (var i = 0; i < imgs.length; i++) {
-        var base = imgs[i].getAttribute("data-src");
-        var sep = base.indexOf("?") === -1 ? "?" : "&";
-        imgs[i].src = base + sep + "_t=" + ts;
+      var img = document.getElementById("nqChart");
+      var imgBase = img.getAttribute("data-src");
+      var imgSep = imgBase.indexOf("?") === -1 ? "?" : "&";
+      img.src = imgBase + imgSep + "_t=" + ts;
+    }, 5000);
+
+    // 2. K-SURE 달러/원 환율 iframe: 20초(20000ms)마다 갱신
+    setInterval(function () {
+      var ts = new Date().getTime();
+      var frame = document.getElementById("ksureFrame");
+      if (!frame) return;
+
+      try {
+        frame.contentWindow.location.reload(true);
+      } catch (e) {
+        var fBase = frame.getAttribute("data-src");
+        var fSep = fBase.indexOf("?") === -1 ? "?" : "&";
+        frame.src = fBase + fSep + "_t=" + ts;
       }
-    }, 10000);
+    }, 20000);
   </script>
 </body>
 </html>
