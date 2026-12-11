@@ -41,19 +41,19 @@
 </head>
 <body>
   <div class="panel">
-    <div class="title">NASDAQ 100 선물 (@NQ · 20초 갱신)</div>
-    <img id="nqChart" class="nq-img" data-src="https://charts2-node.finviz.com/chart?w=420&h=240&bw=1&bm=1&bb=1&t=@NQ&tf=h&s=linear&pm=0&am=0&ct=candle_stick&tm=w&r=&sf=2" src="https://charts2-node.finviz.com/chart?w=420&h=240&bw=1&bm=1&bb=1&t=@NQ&tf=h&s=linear&pm=0&am=0&ct=candle_stick&tm=w&r=&sf=2" alt="NASDAQ 100 선물 차트">
+    <div class="title">NASDAQ 100 선물 (@NQ · 70초 갱신)</div>
+    <img id="nqChart" class="nq-img" data-src="https://charts2-node.finviz.com/chart?w=420&h=240&bw=1&bm=1&bb=1&t=@NQ&tf=d&s=linear&pm=0&am=0&ct=candle_stick&tm=w&r=&sf=2" src="https://charts2-node.finviz.com/chart?w=420&h=240&bw=1&bm=1&bb=1&t=@NQ&tf=d&s=linear&pm=0&am=0&ct=candle_stick&tm=w&r=&sf=2" alt="NASDAQ 100 선물 차트">
   </div>
 
   <div class="panel">
-    <div class="title">달러/원 환율 (USD/KRW · 60초 갱신)</div>
+    <div class="title">달러/원 환율 (USD/KRW · 70초 갱신)</div>
     <iframe id="ksureFrame" class="ksure-frame" data-src="https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/exchange3.html?data=USDKRW" src="https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/exchange3.html?data=USDKRW" title="USD/KRW" frameborder="0" scrolling="no"></iframe>
   </div>
 
   <script>
     var pageStartTime = new Date().getTime();
     
-    // 1. 나스닥 선물 차트 이미지: 20초(20000ms)마다 갱신
+    // 1. 나스닥 선물 차트 이미지: 70초(70000ms)마다 갱신
     setInterval(function () {
       var ts = new Date().getTime();
 
@@ -67,11 +67,11 @@
       var imgBase = img.getAttribute("data-src");
       var imgSep = imgBase.indexOf("?") === -1 ? "?" : "&";
       img.src = imgBase + imgSep + "_t=" + ts;
-    }, 20000);
+    }, 70000);
 
     
 
-    // 2. K-SURE 달러/원 환율 iframe: 60초(60000ms)마다 갱신
+    // 2. K-SURE 달러/원 환율 iframe: 70초(70000ms)마다 갱신
     setInterval(function () {
       var ts = new Date().getTime();
       var frame = document.getElementById("ksureFrame");
@@ -84,7 +84,7 @@
         var fSep = fBase.indexOf("?") === -1 ? "?" : "&";
         frame.src = fBase + fSep + "_t=" + ts;
       }
-    }, 60000);
+    }, 70000);
   </script>
 </body>
 </html>
